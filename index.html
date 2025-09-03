@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preschedule Patient Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-24 text-center">
+            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+            </div>
+            <h1 class="text-5xl font-bold mb-4">Welcome to Preschedule</h1>
+            <p class="text-xl mb-2 opacity-90" id="greeting">Good Evening! Please sign in or create an account to continue.</p>
+            <p class="text-lg mb-12 opacity-80 max-w-3xl mx-auto">Your trusted healthcare companion for seamless appointment scheduling and medical care management.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-white text-blue-600 font-semibold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105">
+                    Sign In
+                </button>
+                <button class="bg-transparent border-2 border-white text-white font-semibold py-4 px-8 rounded-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105">
+                    Create Account
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Why choose Preschedule?</h2>
+                <p class="text-xl text-gray-600">Experience healthcare scheduling like never before</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl">✓</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Easy Scheduling</h3>
+                    <p class="text-gray-600">Book appointments with just a few clicks</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl">🔒</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">24/7 Access</h3>
+                    <p class="text-gray-600">Access your health records anytime, anywhere</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl">🛡️</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Secure & Private</h3>
+                    <p class="text-gray-600">Your health data is protected with advanced security</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-8 text-center">
+                    <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-2xl">📋</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">HIPAA Compliant</h3>
+                    <p class="text-gray-600">Full compliance with healthcare privacy standards</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <h3 class="text-2xl font-bold mb-4">Preschedule</h3>
+                    <p class="text-gray-400">Your trusted healthcare companion for seamless appointment scheduling and medical care management.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>📧 support@preschedule.com</li>
+                        <li>📞 1-800-PRESCHEDULE</li>
+                        <li>📍 123 Healthcare Ave</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Preschedule. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set time-based greeting
+        const hour = new Date().getHours();
+        let greeting = 'Good Evening';
+        if (hour < 12) greeting = 'Good Morning';
+        else if (hour < 17) greeting = 'Good Afternoon';
+        
+        document.getElementById('greeting').textContent = `${greeting}! Please sign in or create an account to continue.`;
+    </script>
+</body>
+</html>
