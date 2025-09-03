@@ -9,25 +9,137 @@
     @apply border-gray-300;
   }
   body {
-    @apply bg-white text-gray-900;
+    background: #fff;
+    color: #222;
     font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    background: linear-gradient(90deg, #1A73E8 0%, #7B61FF 100%);
+    color: #fff;
+    font-weight: 500;
+    padding: 0.5rem 2.2rem;
+    border-radius: 9999px;
+    border: none;
+    box-shadow: none;
+    font-size: 1rem;
+    transition: background 0.18s, box-shadow 0.18s;
   }
-  
+  .btn-primary:hover {
+    background: linear-gradient(90deg, #1762c4 0%, #6249d8 100%);
+    box-shadow: 0 2px 8px 0 rgba(122,97,255,0.10);
+  }
+
   .btn-secondary {
-    @apply bg-white border-2 border-primary-600 text-primary-600 hover:bg-primary-50 font-medium py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+    background: #fff;
+    border: 1.5px solid #bdbdbd;
+    color: #222;
+    font-weight: 500;
+    padding: 0.5rem 2.2rem;
+    border-radius: 9999px;
+    font-size: 1rem;
+    box-shadow: none;
+    transition: background 0.15s, border 0.15s;
   }
-  
+  .btn-secondary:hover {
+    background: #f8f9fa;
+    border-color: #888;
+  }
+
   .input-field {
-    @apply w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 9999px;
+    font-size: 1rem;
+    background: #fff;
+    color: #444;
+    transition: border 0.18s;
+    box-shadow: none;
+  }
+  .input-field:focus {
+    border-color: #7B61FF;
+    box-shadow: 0 0 0 2px #e6e0ff;
+  }
+.input-field::placeholder {
+    color: #bdbdbd;
+    opacity: 1;
+    font-size: 1rem;
   }
   
   .card {
-    @apply bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 4px 32px 0 rgba(0,0,0,0.07);
+    padding: 2.5rem 2.5rem 2rem 2.5rem;
+    min-width: 400px;
+    max-width: 440px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .form-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 0.25rem;
+    text-align: left;
+  }
+  .form-desc {
+    color: #888;
+    font-size: 1.08rem;
+    margin-bottom: 1.25rem;
+    text-align: left;
+  }
+  .form-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 0.35rem;
+    text-align: left;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    margin: 2rem 0 1.5rem 0;
+    width: 100%;
+  }
+  .divider-line {
+    flex-grow: 1;
+    border-top: 1px solid #e0e0e0;
+    height: 0;
+  }
+  .divider-text {
+    padding: 0 0.75rem;
+    color: #888;
+    font-size: 0.95rem;
+    background: #fff;
+    font-weight: 400;
+  }
+  .social-row {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .social-btn {
+    background: #fff;
+    border-radius: 50%;
+    border: 1.5px solid #e0e0e0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: background 0.15s;
+  }
+  .social-btn:hover {
+    background: #f3f3f3;
   }
 }

@@ -122,6 +122,10 @@ const Registration = () => {
     }
   };
 
+  const handleCancel = () => {
+    navigate('/');
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!formData.agreeToTerms) {
@@ -170,11 +174,13 @@ const Registration = () => {
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            {currentStep === 1 && "Tell us about yourself"}
-            {currentStep === 2 && "Medical Information"}
-            {currentStep === 3 && "Complete Registration"}
-          </h1>
+          {currentStep === 1 && (
+  <>
+    <h1 className="text-3xl font-bold text-gray-900 mb-1">Tell us about yourself</h1>
+    <h2 className="text-lg text-gray-700 mb-1 font-medium">Help us provide better care</h2>
+    <p className="text-sm text-gray-500 mb-4">Enter your details to make your life better one step at a time.</p>
+  </>
+          )}
           <p className="text-gray-600">
             {currentStep === 1 && "Help us provide better care"}
             {currentStep === 2 && "Help us provide better care"}
@@ -229,7 +235,7 @@ const Registration = () => {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.fullName ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.fullName ? 'border-red-500' : ''}`}
                     placeholder="Enter your full name"
                   />
                   {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
@@ -244,7 +250,7 @@ const Registration = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.email ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.email ? 'border-red-500' : ''}`}
                     placeholder="your.email@example.com"
                   />
                   {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
@@ -259,7 +265,7 @@ const Registration = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.phone ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.phone ? 'border-red-500' : ''}`}
                     placeholder="+91 98765 43210"
                   />
                   {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
@@ -274,7 +280,7 @@ const Registration = () => {
                     name="dateOfBirth"
                     value={formData.dateOfBirth}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.dateOfBirth ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.dateOfBirth ? 'border-red-500' : ''}`}
                   />
                   {errors.dateOfBirth && <p className="text-red-500 text-sm mt-1">{errors.dateOfBirth}</p>}
                 </div>
@@ -287,7 +293,7 @@ const Registration = () => {
                     name="gender"
                     value={formData.gender}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.gender ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.gender ? 'border-red-500' : ''}`}
                   >
                     <option value="">Select gender</option>
                     <option value="male">Male</option>
@@ -315,7 +321,7 @@ const Registration = () => {
                     value={formData.address}
                     onChange={handleInputChange}
                     rows="3"
-                    className={`input-field ${errors.address ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md w-full ${errors.address ? 'border-red-500' : ''}`}
                     placeholder="123 Medical Center Dr, Health City, HC 12345"
                   />
                   {errors.address && <p className="text-red-500 text-sm mt-1">{errors.address}</p>}
@@ -330,7 +336,7 @@ const Registration = () => {
                     name="pinCode"
                     value={formData.pinCode}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.pinCode ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.pinCode ? 'border-red-500' : ''}`}
                     placeholder="123456"
                     maxLength="6"
                   />
@@ -345,7 +351,7 @@ const Registration = () => {
                     name="bloodGroup"
                     value={formData.bloodGroup}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.bloodGroup ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.bloodGroup ? 'border-red-500' : ''}`}
                   >
                     <option value="">Select blood group</option>
                     <option value="A+">A+</option>
@@ -369,7 +375,7 @@ const Registration = () => {
                     value={formData.allergies}
                     onChange={handleInputChange}
                     rows="2"
-                    className="input-field"
+                    className="input-field rounded-md"
                     placeholder="List any known allergies or medications to avoid"
                   />
                 </div>
@@ -383,7 +389,7 @@ const Registration = () => {
                     name="emergencyContact"
                     value={formData.emergencyContact}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.emergencyContact ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.emergencyContact ? 'border-red-500' : ''}`}
                     placeholder="Name and phone number"
                   />
                   {errors.emergencyContact && <p className="text-red-500 text-sm mt-1">{errors.emergencyContact}</p>}
@@ -398,7 +404,7 @@ const Registration = () => {
                     name="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.password ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.password ? 'border-red-500' : ''}`}
                     placeholder="Create a strong password"
                   />
                   {errors.password && <p className="text-red-500 text-sm mt-1">{errors.password}</p>}
@@ -413,7 +419,7 @@ const Registration = () => {
                     name="confirmPassword"
                     value={formData.confirmPassword}
                     onChange={handleInputChange}
-                    className={`input-field ${errors.confirmPassword ? 'border-red-500' : ''}`}
+                    className={`input-field rounded-md ${errors.confirmPassword ? 'border-red-500' : ''}`}
                     placeholder="Confirm your password"
                   />
                   {errors.confirmPassword && <p className="text-red-500 text-sm mt-1">{errors.confirmPassword}</p>}
@@ -481,52 +487,65 @@ const Registration = () => {
             )}
 
             {/* Navigation Buttons */}
-            <div className="flex justify-between mt-8">
-              {currentStep > 1 && (
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="button"
-                  onClick={() => setCurrentStep(currentStep - 1)}
-                  className="btn-secondary"
+            <div className="mt-8 flex flex-row justify-center">
+              <div className="flex gap-4 w-full md:w-auto">
+                {currentStep > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setCurrentStep(currentStep - 1)}
+                    className="btn-secondary w-full md:w-48 rounded-full"
+                  >
+                    Back
+                  </button>
+                )}
+                <button
+                  type={currentStep === 3 ? "submit" : "button"}
+                  className="btn-primary rounded-full w-full md:w-48"
+                  onClick={currentStep === 3 ? undefined : handleNext}
                 >
-                  Back
-                </motion.button>
-              )}
-
-              {currentStep < 3 ? (
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="button"
-                  onClick={handleNext}
-                  className="btn-primary ml-auto"
-                >
-                  Continue
-                </motion.button>
-              ) : (
-                <motion.button
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  type="submit"
-                  className="btn-primary ml-auto"
-                >
-                  Complete Registration
-                </motion.button>
-              )}
-            </div>
-
-            <div className="text-center mt-6">
-              <p className="text-gray-600">
-                Already have an account?{' '}
+                  Submit
+                </button>
                 <button
                   type="button"
-                  onClick={() => navigate('/login')}
-                  className="text-blue-600 hover:text-blue-700 font-medium"
+                  className="btn-secondary rounded-full w-full md:w-48"
+                  onClick={handleCancel}
                 >
-                  Sign in
+                  Cancel
                 </button>
-              </p>
+              </div>
+            </div>
+
+            {/* Footer: Already have an account? Login */}
+            <div className="text-center mt-8">
+              <span className="text-gray-600">Already have an account? </span>
+              <button
+                type="button"
+                onClick={() => navigate('/login')}
+                className="text-blue-600 hover:text-blue-700 font-medium"
+                style={{ textDecoration: 'underline', marginLeft: 2 }}
+              >
+                Login
+              </button>
+            </div>
+
+            {/* Divider */}
+            <div className="divider mt-8 mb-4">
+              <div className="divider-line"></div>
+              <div className="divider-text">Or sign up with</div>
+              <div className="divider-line"></div>
+            </div>
+
+            {/* Social Buttons */}
+            <div className="social-row">
+              <button type="button" className="social-btn" aria-label="Sign up with Google">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><g><path d="M21.805 11.227c0-.818-.066-1.414-.21-2.03H11.22v3.687h6.09c-.124 1.02-.793 2.55-2.28 3.58l-.02.137 3.312 2.575.23.022c2.12-1.96 3.353-4.85 3.353-8z" fill="#4285F4"/><path d="M11.22 21.917c3.04 0 5.59-.99 7.453-2.7l-3.553-2.765c-.956.672-2.25 1.14-3.9 1.14-2.97 0-5.486-1.96-6.39-4.67l-.135.012-3.479 2.7-.045.13c1.85 3.66 5.68 6.15 10.05 6.15z" fill="#34A853"/><path d="M4.83 12.623A6.6 6.6 0 014.49 11c0-.566.098-1.116.17-1.623l-.003-.136-3.522-2.74-.115.053A10.89 10.89 0 00.22 11c0 1.74.42 3.39 1.17 4.846l3.44-2.67z" fill="#FBBC05"/><path d="M11.22 4.44c2.11 0 3.53.91 4.34 1.67l3.17-3.09C17.8 1.35 14.97 0 11.22 0 6.85 0 3.02 2.49 1.17 6.154l3.47 2.7c.49-1.48 2.03-4.414 6.58-4.414z" fill="#EA4335"/></g></svg>
+              </button>
+              <button type="button" className="social-btn" aria-label="Sign up with Facebook">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M21.333 11c0-5.7-4.633-10.333-10.333-10.333S.667 5.3.667 11c0 5.15 3.85 9.393 8.85 10.23v-7.23h-2.67V11h2.67V8.797c0-2.637 1.567-4.083 3.97-4.083 1.15 0 2.353.206 2.353.206v2.59h-1.327c-1.308 0-1.713.813-1.713 1.646V11h2.917l-.467 2.23h-2.45v7.23c5-0.837 8.85-5.08 8.85-10.23z" fill="#1877F3"/></svg>
+              </button>
+              <button type="button" className="social-btn" aria-label="Sign up with X">
+                <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6.38 7.18h1.82l2.2 3.03 2.17-3.03h1.81l-3.03 4.22 3.18 4.6h-1.82l-2.29-3.24-2.28 3.24H6.4l3.14-4.54-3.16-4.28zm4.6 4.22l-1.4-1.96-1.41 1.96h2.81z" fill="#000"/></svg>
+              </button>
             </div>
           </form>
         </motion.div>

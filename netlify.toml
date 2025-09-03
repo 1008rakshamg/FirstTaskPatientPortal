@@ -1,0 +1,11 @@
+# See https://docs.netlify.com/configure-builds/file-based-configuration/
+[build]
+  command = "npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22.18.0"
+
+[dev]
+  command = "npm start"
+  port = 3000

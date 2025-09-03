@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 const Login = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
+    fullName: '',
     emailOrPhone: '',
     password: '',
     rememberMe: false
@@ -16,6 +17,9 @@ const Login = () => {
   const validateForm = () => {
     const newErrors = {};
     
+    if (!formData.fullName.trim()) {
+      newErrors.fullName = 'Full name is required';
+    }
     if (!formData.emailOrPhone.trim()) {
       newErrors.emailOrPhone = 'Email or phone number is required';
     }
@@ -103,14 +107,31 @@ const Login = () => {
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
             </svg>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome Back</h1>
-          <p className="text-gray-600">Sign in to your Preschedule account</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-1">Welcome Back</h1>
+          <p className="text-blue-700 font-medium mb-1">Sign in to your Preschedule account</p>
+          <p className="text-sm text-gray-500 mb-6">Enter your details to make your life better one step at a time.</p>
         </motion.div>
 
         {/* Login Form */}
         {!showForgotPassword ? (
           <motion.div variants={itemVariants} className="bg-white rounded-xl shadow-lg p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  name="fullName"
+                  value={formData.fullName}
+                  onChange={handleInputChange}
+                  className={`input-field ${errors.fullName ? 'border-red-500' : ''}`}
+                  placeholder="Enter your full name"
+                />
+                {errors.fullName && (
+                  <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>
+                )}
+              </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Email or Phone Number
@@ -167,25 +188,25 @@ const Login = () => {
                 </button>
               </div>
 
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                type="submit"
-                className="w-full btn-primary"
-              >
-                Sign In
-              </motion.button>
+              <div className="flex space-x-4">
+                <button
+                  type="submit"
+                  className="w-32 py-2 text-sm rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold shadow-md hover:scale-105 transition-transform duration-200 mr-2 mt-2"
+                >
+                  Sign In
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/register')}
+                  className="w-32 py-2 text-sm rounded-full border border-blue-500 text-blue-600 font-semibold shadow-md hover:bg-blue-50 hover:scale-105 transition-transform duration-200 mt-2"
+                >
+                  Create account
+                </button>
+              </div>
 
               <div className="text-center">
                 <p className="text-gray-600">
                   Don't have an account?{' '}
-                  <button
-                    type="button"
-                    onClick={() => navigate('/register')}
-                    className="text-blue-600 hover:text-blue-700 font-medium"
-                  >
-                    Create account
-                  </button>
                 </p>
               </div>
             </form>

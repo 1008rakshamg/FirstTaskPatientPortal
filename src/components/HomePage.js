@@ -57,7 +57,7 @@ const HomePage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+    <div className="min-h-screen bg-blue-50">
       {/* Hero Section */}
       <motion.section 
         className="relative overflow-hidden bg-gradient-to-r from-blue-600 to-indigo-700 text-white"
@@ -65,42 +65,41 @@ const HomePage = () => {
         animate="visible"
         variants={containerVariants}
       >
-        <div className="absolute inset-0 bg-black opacity-10"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-          <div className="text-center">
+        {/* Animated SVG Wave Background */}
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32 flex flex-col lg:flex-row items-center justify-between">
+          {/* Hero Text */}
+          <div className="text-center lg:text-left flex-1 z-10">
             <motion.div
               variants={itemVariants}
               className="mb-6"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 bg-white bg-opacity-20 rounded-full mb-6">
-                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-white bg-opacity-20 rounded-full mb-6 shadow-lg">
+                <svg className="w-10 h-10" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
                 </svg>
               </div>
-              <h1 className="text-5xl lg:text-6xl font-bold mb-4">
-                Welcome to Preschedule
+              <h1 className="text-5xl lg:text-6xl font-extrabold mb-4 drop-shadow-lg">
+                Welcome to <span className="text-blue-200">Preschedule</span>
               </h1>
-              <p className="text-xl lg:text-2xl mb-2 opacity-90">
-                {greeting}! Please sign in or create an account to continue.
+              <p className="text-2xl lg:text-3xl mb-2 font-semibold text-blue-100 drop-shadow">
+                {greeting}! <span className="font-normal text-white">Please sign in or create an account to continue.</span>
               </p>
             </motion.div>
-
             <motion.p
               variants={itemVariants}
-              className="text-lg lg:text-xl mb-12 opacity-80 max-w-3xl mx-auto"
+              className="text-lg lg:text-xl mb-12 opacity-90 max-w-2xl mx-auto lg:mx-0"
             >
               Your trusted healthcare companion for seamless appointment scheduling and medical care management.
             </motion.p>
-
             <motion.div
               variants={itemVariants}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center"
             >
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => navigate('/login')}
-                className="bg-white text-blue-600 font-semibold py-4 px-8 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
+                className="bg-white text-blue-600 font-semibold py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
               >
                 Sign In
               </motion.button>
@@ -108,13 +107,25 @@ const HomePage = () => {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => navigate('/register')}
-                className="bg-transparent border-2 border-white text-white font-semibold py-4 px-8 rounded-lg hover:bg-white hover:text-blue-600 transition-all duration-300 w-full sm:w-auto"
+                className="bg-transparent border-2 border-white text-white font-semibold py-4 px-8 rounded-full hover:bg-white hover:text-blue-600 transition-all duration-300 w-full sm:w-auto"
               >
                 Create Account
               </motion.button>
             </motion.div>
+            {/* Animated Scroll Indicator */}
+            <div className="flex justify-center lg:justify-start mt-10">
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ repeat: Infinity, duration: 1.5 }}
+                className="w-8 h-8 rounded-full bg-white bg-opacity-60 flex items-center justify-center shadow-md"
+              >
+                <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </motion.div>
+            </div>
           </div>
-        </div>
+                  </div>
       </motion.section>
 
       {/* Why Choose Us Section */}
