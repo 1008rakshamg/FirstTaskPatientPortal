@@ -4,22 +4,54 @@ import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
   const navigate = useNavigate();
-  const [isEditing, setIsEditing] = useState(false);
-  const [profileData, setProfileData] = useState({
-    fullName: 'John Doe',
-    email: 'john.doe@example.com',
-    phone: '+91 98765 43210',
-    dateOfBirth: '1990-05-15',
-    gender: 'male',
-    address: '123 Medical Center Dr, Health City, HC 12345',
-    pinCode: '123456',
-    bloodGroup: 'O+',
-    allergies: 'Penicillin, Peanuts',
-    emergencyContact: 'Jane Doe - +91 98765 43211',
-    avatar: null
+  const [profileData, setProfileData] = useState(() => {
+    const saved = JSON.parse(localStorage.getItem('profileData') || '{}');
+    // Only load profile if the form was submitted previously
+    if (saved && saved.fullName && saved.email && saved.phone && saved.dateOfBirth && saved.gender && saved.address && saved.pinCode && saved.bloodGroup) {
+      return saved;
+    }
+    return {
+      fullName: '',
+      email: '',
+      phone: '',
+      dateOfBirth: '',
+      gender: '',
+      address: '',
+      pinCode: '',
+      bloodGroup: '',
+      allergies: '',
+      emergencyContact: '',
+      avatar: null
+    };
   });
 
-  const [tempData, setTempData] = useState({ ...profileData });
+  // Determine if profile is incomplete (required fields missing)
+  const requiredFields = ['fullName', 'email', 'phone', 'pinCode', 'dateOfBirth', 'gender', 'address', 'bloodGroup'];
+  const totalFields = requiredFields.length;
+  const profileCompletion = requiredFields.reduce((acc, field) => profileData[field] && profileData[field].toString().trim() !== '' ? acc + 1 : acc, 0);
+  const isProfileIncomplete = profileCompletion < totalFields;
+  const [step, setStep] = useState(0); // 0: welcome, 1: form, 2: dashboard
+
+
+  // Only prefill fullName and email if present, everything else blank on start
+  const [tempData, setTempData] = useState(() => ({
+    fullName: '',
+    email: '',
+    phone: '',
+    dateOfBirth: '',
+    gender: '',
+    address: '',
+    pinCode: '',
+    bloodGroup: '',
+    allergies: '',
+    emergencyContact: '',
+    avatar: null
+  }));
+
+  // Save to localStorage on profile update
+  React.useEffect(() => {
+    localStorage.setItem('profileData', JSON.stringify(profileData));
+  }, [profileData]);
   const [errors, setErrors] = useState({});
 
   const handleInputChange = (e) => {
@@ -81,15 +113,16 @@ const Profile = () => {
   const handleSave = () => {
     if (validateForm()) {
       setProfileData({ ...tempData });
-      setIsEditing(false);
+      // setStep(2); // already handled in form submit
     }
   };
 
   const handleCancel = () => {
     setTempData({ ...profileData });
-    setIsEditing(false);
     setErrors({});
+    setStep(2); // Go back to dashboard
   };
+
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -129,370 +162,185 @@ const Profile = () => {
     }
   ];
 
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Header */}
-      <div className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={() => navigate('/')}
-                className="text-gray-600 hover:text-gray-800"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-              </button>
-              <h1 className="text-2xl font-bold text-gray-900">Patient Profile</h1>
+  // Popup for welcome message
+  const [showPopup, setShowPopup] = useState(false);
+  React.useEffect(() => {
+    if (!profileData.phone || !profileData.dateOfBirth || !profileData.gender || !profileData.address || !profileData.bloodGroup) {
+      setShowPopup(true);
+      const timer = setTimeout(() => setShowPopup(false), 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [profileData]);
+
+  if (step === 0) {
+    // Step 0: Animated Welcome Page
+    return (
+      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -40 }} className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+        <div className="bg-white rounded-2xl shadow-2xl p-10 max-w-xl flex flex-col items-center">
+          <motion.h1 className="text-2xl md:text-3xl font-bold text-blue-700 mb-4 text-center" initial={{ scale: 0.9 }} animate={{ scale: 1 }} transition={{ duration: 0.5 }}>Welcome!</motion.h1>
+          <motion.p className="text-gray-700 text-lg mb-8 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>Complete your profile to proceed with medical services and unlock your personalized dashboard.</motion.p>
+          <motion.button onClick={() => setStep(1)} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }} className="px-8 py-3 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-500 text-white font-semibold shadow-lg text-lg transition-all duration-200">Start Profile</motion.button>
+        </div>
+      </motion.div>
+    );
+  }
+
+  if (step === 1) {
+    // Step 1: Animated Patient Details Form
+    return (
+      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -40 }} className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
+        <div className="bg-white border border-blue-200 shadow-lg p-10 max-w-xl w-full rounded-lg mx-4 md:mx-12">
+          <h2 className="text-2xl font-bold text-blue-700 mb-6 text-center tracking-wide">Patient Details</h2>
+          <form onSubmit={e => { e.preventDefault(); handleSave(); setStep(2); }}>
+            <div className="grid grid-cols-1 gap-4">
+              {/* ...all input fields, errors, and animated progress bar as before... */}
+                <div className="relative">
+                  <input type="text" name="fullName" value={tempData.fullName} onChange={handleInputChange} placeholder="Full Name" className="input-field pr-10 bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+                  {tempData.fullName && (
+                    <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500" onClick={() => setTempData(prev => ({ ...prev, fullName: '' }))}>
+                      &#10005;
+                    </button>
+                  )}
+                </div>
+                {errors.fullName && <p className="text-red-500 text-sm">{errors.fullName}</p>}
+                <div className="relative">
+                  <input type="email" name="email" value={tempData.email} onChange={handleInputChange} placeholder="Email" className="input-field pr-10 bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+                  {tempData.email && (
+                    <button type="button" className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-red-500" onClick={() => setTempData(prev => ({ ...prev, email: '' }))}>
+                      &#10005;
+                    </button>
+                  )}
+                </div>
+                {errors.email && <p className="text-red-500 text-sm">{errors.email}</p>}
+              <input type="text" name="phone" value={tempData.phone} onChange={handleInputChange} placeholder="Phone" className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+              {errors.phone && <p className="text-red-500 text-sm">{errors.phone}</p>}
+              <input type="date" name="dateOfBirth" value={tempData.dateOfBirth} onChange={handleInputChange} placeholder="Date of Birth" className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+              <select name="gender" value={tempData.gender} onChange={handleInputChange} className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" >
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+              </select>
+              <input type="text" name="address" value={tempData.address} onChange={handleInputChange} placeholder="Address" className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+              <input type="text" name="pinCode" value={tempData.pinCode} onChange={handleInputChange} placeholder="PIN Code" className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+              {errors.pinCode && <p className="text-red-500 text-sm">{errors.pinCode}</p>}
+              <select name="bloodGroup" value={tempData.bloodGroup} onChange={handleInputChange} className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" >
+                <option value="">Select Blood Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+              <input type="text" name="allergies" value={tempData.allergies} onChange={handleInputChange} placeholder="Allergies" className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+              <input type="text" name="emergencyContact" value={tempData.emergencyContact} onChange={handleInputChange} placeholder="Emergency Contact" className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
+              <input type="file" accept="image/*" onChange={handleAvatarChange} className="input-field bg-white border-2 border-blue-200 focus:border-blue-400 text-blue-900" />
             </div>
-            <div className="flex items-center space-x-4">
-              <button
-                onClick={() => navigate('/')}
-                className="text-gray-600 hover:text-gray-800 font-medium"
-              >
-                Home
+            <div className="flex flex-col items-center w-full mt-8 gap-4">
+              <button type="submit" 
+                className="w-3/4 md:w-2/3 lg:w-1/2 px-8 py-3 rounded-xl bg-blue-600 text-white font-bold shadow-lg text-lg transition-all duration-200 hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200">
+                Save
               </button>
-              <button
-                onClick={() => navigate('/login')}
-                className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium"
-              >
-                Logout
+              <button type="button" onClick={handleCancel} 
+                className="w-3/4 md:w-2/3 lg:w-1/2 px-8 py-3 rounded-xl bg-gray-200 text-gray-700 font-bold shadow text-lg transition-all duration-200 hover:bg-gray-300 focus:outline-none focus:ring-4 focus:ring-blue-100">
+                Cancel
               </button>
+            </div>
+          </form>
+        </div>
+      </motion.div>
+    );
+  }
+
+  if (step === 2) {
+  const isProfileComplete = profileData.fullName && profileData.email && profileData.phone && profileData.dateOfBirth && profileData.gender && profileData.address && profileData.pinCode && profileData.bloodGroup;
+  if (!isProfileComplete) {
+    return (
+      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -40 }} className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4">
+        <div className="bg-white border border-blue-200 shadow-lg p-10 max-w-xl w-full rounded-lg mx-4 md:mx-12 text-center">
+          <h2 className="text-2xl font-bold text-blue-700 mb-4">Profile Incomplete</h2>
+          <p className="text-gray-600">Please complete your patient details to view your profile.</p>
+        </div>
+      </motion.div>
+    );
+  }
+
+    // Step 2: Dashboard-style Profile Display
+    return (
+      <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -40 }} className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center py-12 px-4">
+        <div className="flex flex-row gap-8 justify-center w-full max-w-6xl mx-auto">
+          {/* Left: Profile Card */}
+          <div className="w-full max-w-xs bg-gradient-to-br from-blue-400 via-indigo-400 to-indigo-600 shadow-2xl border-0 p-0 rounded-3xl flex flex-col items-center justify-start relative overflow-hidden">
+            <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-white via-blue-200 to-indigo-400"></div>
+            <div className="w-32 h-32 rounded-full border-4 border-white shadow-xl mt-10 mb-4 flex items-center justify-center bg-white/80 overflow-hidden">
+              {profileData.avatar ? (
+                <img src={profileData.avatar} alt="Profile" className="w-full h-full object-cover rounded-full" />
+              ) : (
+                <span className="text-5xl font-extrabold text-blue-700 drop-shadow">{profileData.fullName.charAt(0).toUpperCase()}</span>
+              )}
+            </div>
+            <div className="text-2xl font-bold text-white mb-1 text-center drop-shadow-lg">{profileData.fullName}</div>
+            <div className="text-indigo-100 text-base mb-2 text-center font-medium">{profileData.email}</div>
+            <div className="flex flex-col gap-2 w-full mt-2 mb-6 px-6">
+              <div className="text-white flex items-center gap-2"><span className="text-xl">🩸</span><span className="font-semibold">Blood Group:</span>&nbsp;{profileData.bloodGroup || <span className="italic opacity-80">Not set</span>}</div>
+              <div className="text-white flex items-center gap-2"><span className="text-xl">📞</span><span className="font-semibold">Phone:</span>&nbsp;{profileData.phone || <span className="italic opacity-80">Not set</span>}</div>
+            </div>
+            <button
+              onClick={() => setStep(1)}
+              className="mb-10 w-11/12 py-2 rounded-xl bg-white/90 text-indigo-700 font-bold shadow hover:bg-indigo-50 transition-colors duration-200 border-2 border-indigo-200 backdrop-blur"
+            >
+              Edit Profile
+            </button>
+          </div>
+          {/* Right: Personal Info & Appointments */}
+          <div className="flex-1 flex flex-col gap-6">
+            {/* Personal Info Card */}
+            <div className="bg-white shadow-xl border border-blue-100 p-8 mb-4">
+              <div className="text-xl font-bold text-blue-700 mb-4">Personal Information</div>
+              <div className="grid grid-cols-2 gap-x-8 gap-y-2">
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">👤</span>Full Name</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.fullName}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">✉️</span>Email Address</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.email}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">📞</span>Phone</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.phone}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">🎂</span>DOB</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.dateOfBirth ? new Date(profileData.dateOfBirth).toLocaleDateString() : <span className="italic opacity-60">Not set</span>}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">⚧️</span>Gender</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.gender || <span className="italic opacity-60">Not set</span>}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">🏠</span>Address</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.address || <span className="italic opacity-60">Not set</span>}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">📮</span>PIN Code</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.pinCode || <span className="italic opacity-60">Not set</span>}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">🩸</span>Blood Group</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.bloodGroup || <span className="italic opacity-60">Not set</span>}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">🌿</span>Allergies</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.allergies || <span className="italic opacity-60">None</span>}</div>
+                <div className="font-semibold text-gray-600 flex items-center gap-2"><span className="text-lg">🆘</span>Emergency Contact</div>
+                <div className="text-gray-900 font-medium text-base">{profileData.emergencyContact || <span className="italic opacity-60">Not set</span>}</div>
+              </div>
+            </div>
+            <div className="divide-y divide-blue-100 px-4 md:px-8">
+              {mockAppointments.map(app => (
+                <div key={app.id} className="flex justify-between items-center py-4 bg-white border border-blue-200 shadow-sm rounded-lg hover:bg-blue-50 transition-colors duration-200 mx-4 md:mx-12">
+                  <div className="flex flex-col justify-center items-center h-full w-1/2">
+                    <div className="font-semibold text-gray-800 text-center w-full">{app.doctor}</div>
+                    <div className="text-gray-500 text-sm text-center w-full">{app.specialty}</div>
+                  </div>
+                  <div className="flex items-center justify-center h-full w-1/2 text-gray-600 text-sm text-center">{app.date} - {app.time}</div>
+                </div>
+              ))}
             </div>
           </div>
         </div>
-      </div>
-
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={containerVariants}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Profile Card */}
-          <motion.div variants={itemVariants} className="lg:col-span-1">
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <div className="text-center">
-                <div className="relative inline-block">
-                  <div className="w-32 h-32 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 flex items-center justify-center text-white text-4xl font-bold mx-auto mb-4 overflow-hidden">
-                    {tempData.avatar ? (
-                      <img src={tempData.avatar} alt="Profile" className="w-full h-full object-cover" />
-                    ) : (
-                      tempData.fullName.charAt(0).toUpperCase()
-                    )}
-                  </div>
-                  {isEditing && (
-                    <label className="absolute bottom-0 right-0 bg-blue-600 text-white p-2 rounded-full cursor-pointer hover:bg-blue-700">
-                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                      </svg>
-                      <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleAvatarChange}
-                        className="hidden"
-                      />
-                    </label>
-                  )}
-                </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">{profileData.fullName}</h2>
-                <p className="text-gray-600 mb-4">{profileData.email}</p>
-                
-                <div className="space-y-2 text-sm text-gray-600">
-                  <div className="flex items-center justify-center space-x-2">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                    </svg>
-                    <span>{profileData.phone}</span>
-                  </div>
-                  <div className="flex items-center justify-center space-x-2">
-                    <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
-                    </svg>
-                    <span>Blood Group: {profileData.bloodGroup}</span>
-                  </div>
-                </div>
-
-                <div className="mt-6">
-                  {!isEditing ? (
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => setIsEditing(true)}
-                      className="btn-primary w-full"
-                    >
-                      Edit Profile
-                    </motion.button>
-                  ) : (
-                    <div className="space-y-2">
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={handleSave}
-                        className="btn-primary w-full"
-                      >
-                        Save Changes
-                      </motion.button>
-                      <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        onClick={handleCancel}
-                        className="btn-secondary w-full"
-                      >
-                        Cancel
-                      </motion.button>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Profile Details */}
-          <motion.div variants={itemVariants} className="lg:col-span-2 space-y-6">
-            {/* Personal Information */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">Personal Information</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Full Name
-                  </label>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="fullName"
-                      value={tempData.fullName}
-                      onChange={handleInputChange}
-                      className={`input-field ${errors.fullName ? 'border-red-500' : ''}`}
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.fullName}</p>
-                  )}
-                  {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Email Address
-                  </label>
-                  {isEditing ? (
-                    <input
-                      type="email"
-                      name="email"
-                      value={tempData.email}
-                      onChange={handleInputChange}
-                      className={`input-field ${errors.email ? 'border-red-500' : ''}`}
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.email}</p>
-                  )}
-                  {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Phone Number
-                  </label>
-                  {isEditing ? (
-                    <input
-                      type="tel"
-                      name="phone"
-                      value={tempData.phone}
-                      onChange={handleInputChange}
-                      className={`input-field ${errors.phone ? 'border-red-500' : ''}`}
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.phone}</p>
-                  )}
-                  {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Date of Birth
-                  </label>
-                  {isEditing ? (
-                    <input
-                      type="date"
-                      name="dateOfBirth"
-                      value={tempData.dateOfBirth}
-                      onChange={handleInputChange}
-                      className="input-field"
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{new Date(profileData.dateOfBirth).toLocaleDateString()}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Gender
-                  </label>
-                  {isEditing ? (
-                    <select
-                      name="gender"
-                      value={tempData.gender}
-                      onChange={handleInputChange}
-                      className="input-field"
-                    >
-                      <option value="male">Male</option>
-                      <option value="female">Female</option>
-                      <option value="other">Other</option>
-                    </select>
-                  ) : (
-                    <p className="text-gray-900 py-3 capitalize">{profileData.gender}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    PIN Code
-                  </label>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="pinCode"
-                      value={tempData.pinCode}
-                      onChange={handleInputChange}
-                      className={`input-field ${errors.pinCode ? 'border-red-500' : ''}`}
-                      maxLength="6"
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.pinCode}</p>
-                  )}
-                  {errors.pinCode && <p className="text-red-500 text-sm mt-1">{errors.pinCode}</p>}
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Address
-                  </label>
-                  {isEditing ? (
-                    <textarea
-                      name="address"
-                      value={tempData.address}
-                      onChange={handleInputChange}
-                      rows="3"
-                      className="input-field"
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.address}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Medical Information */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <h3 className="text-xl font-semibold text-gray-900 mb-6">Medical Information</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Blood Group
-                  </label>
-                  {isEditing ? (
-                    <select
-                      name="bloodGroup"
-                      value={tempData.bloodGroup}
-                      onChange={handleInputChange}
-                      className="input-field"
-                    >
-                      <option value="A+">A+</option>
-                      <option value="A-">A-</option>
-                      <option value="B+">B+</option>
-                      <option value="B-">B-</option>
-                      <option value="AB+">AB+</option>
-                      <option value="AB-">AB-</option>
-                      <option value="O+">O+</option>
-                      <option value="O-">O-</option>
-                    </select>
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.bloodGroup}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Emergency Contact
-                  </label>
-                  {isEditing ? (
-                    <input
-                      type="text"
-                      name="emergencyContact"
-                      value={tempData.emergencyContact}
-                      onChange={handleInputChange}
-                      className="input-field"
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.emergencyContact}</p>
-                  )}
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Allergies
-                  </label>
-                  {isEditing ? (
-                    <textarea
-                      name="allergies"
-                      value={tempData.allergies}
-                      onChange={handleInputChange}
-                      rows="2"
-                      className="input-field"
-                      placeholder="List any known allergies"
-                    />
-                  ) : (
-                    <p className="text-gray-900 py-3">{profileData.allergies || 'None reported'}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Appointments */}
-            <div className="bg-white rounded-xl shadow-lg p-6">
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-semibold text-gray-900">Recent Appointments</h3>
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="btn-primary"
-                >
-                  Book New Appointment
-                </motion.button>
-              </div>
-              
-              <div className="space-y-4">
-                {mockAppointments.map((appointment) => (
-                  <div key={appointment.id} className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
-                    <div className="flex justify-between items-start">
-                      <div>
-                        <h4 className="font-semibold text-gray-900">{appointment.doctor}</h4>
-                        <p className="text-gray-600">{appointment.specialty}</p>
-                        <p className="text-sm text-gray-500">
-                          {new Date(appointment.date).toLocaleDateString()} at {appointment.time}
-                        </p>
-                      </div>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        appointment.status === 'Upcoming' 
-                          ? 'bg-blue-100 text-blue-800' 
-                          : 'bg-green-100 text-green-800'
-                      }`}>
-                        {appointment.status}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
+    </motion.div>
   );
-};
+}
+
+}
 
 export default Profile;
