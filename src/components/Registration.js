@@ -128,13 +128,26 @@ const Registration = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 flex items-center justify-center">
       {showSuccess && (
-        <div className="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-3 bg-white border border-green-200 shadow-lg px-6 py-4 rounded-2xl animate-fade-in">
-          <svg width="32" height="32" fill="none" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="12" fill="#22c55e"/>
-            <path d="M8 12.5l3 3 5-5" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <span className="text-green-700 font-semibold text-lg">Successfully created account</span>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: -50, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: -50, scale: 0.9 }}
+          className="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 flex items-center gap-4 bg-white border-2 border-green-300 shadow-2xl px-8 py-5 rounded-2xl backdrop-blur-sm"
+          style={{ 
+            background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
+            boxShadow: '0 20px 25px -5px rgba(34, 197, 94, 0.1), 0 10px 10px -5px rgba(34, 197, 94, 0.04)'
+          }}
+        >
+          <div className="flex items-center justify-center w-12 h-12 bg-green-500 rounded-full">
+            <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+              <path d="M8 12.5l3 3 5-5" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+          </div>
+          <div className="flex flex-col">
+            <span className="text-green-800 font-bold text-lg">Success!</span>
+            <span className="text-green-700 font-medium text-sm">Account created successfully</span>
+          </div>
+        </motion.div>
       )}
       <motion.div
         initial="hidden"
@@ -144,11 +157,6 @@ const Registration = () => {
       >
         {/* Header */}
         <motion.div variants={itemVariants} className="text-left mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full mb-4">
-            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-            </svg>
-          </div>
           <h1 className="text-3xl font-bold text-gray-900 mb-1">Sign Up</h1>
           <p className="text-sm text-gray-500 mb-6">Enter your details to make your life better one step at a time.</p>
         </motion.div>
